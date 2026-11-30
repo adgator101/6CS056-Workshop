@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -8,6 +9,8 @@ use Illuminate\Validation\Rule;
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::resource('contacts', ContactController::class);
 
 Route::get('/student/create', function () {
     return view('student.create');
