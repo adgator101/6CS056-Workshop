@@ -8,17 +8,17 @@
 </head>
 
 <body>
-    <nav>
-        <a href="{{ route('contacts.index') }}">Contacts</a>
-        |
-        <a href="{{ route('contacts.create') }}">Add Contact</a>
-    </nav>
+    <x-navigation />
 
     <hr>
 
     <main>
         @if (session('success'))
             <p><strong>{{ session('success') }}</strong></p>
+        @endif
+
+        @if (session('error'))
+            <p style="color: red;"><strong>{{ session('error') }}</strong></p>
         @endif
 
         @yield('content')
