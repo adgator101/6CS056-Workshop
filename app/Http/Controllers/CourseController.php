@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -15,9 +16,9 @@ class CourseController extends Controller
     {
         $courses = $request->user()->role === 'admin'
             ? Course::with('user')->latest()->get()
-            : $request->user()->courses()->latest()->get();
+            : $request->user()->courses()->with('user')->latest()->get();
 
-        return view('courses.index', compact('courses'));
+        return view('courses.list', compact('courses'));
     }
 
     public function create(): View
@@ -80,5 +81,25 @@ class CourseController extends Controller
         return redirect()
             ->route('courses.index')
             ->with('success', 'Course deleted successfully.');
+    }
+
+    public function search(Request $request): JsonResponse
+    {
+        $search_term = trim((string) $request->input('search', ''));
+
+        $query = $request->user()->role === 'admin'
+            ? Course::with('user')
+            : $request->user()->courses()->with('user');
+
+        if ($search_term !== '') {
+            $query->where(function ($builder) use ($search_term) {
+                $builder->where('title', 'like', "%{$search_term}%")
+                    ->orWhere('code', 'like', "%{$search_term}%");
+            });
+        }
+
+        $courses = $query->latest()->get();
+
+        return response()->json($courses);
     }
 }

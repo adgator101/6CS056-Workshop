@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Institute Management')</title>
     <style>
         * {
@@ -91,10 +92,14 @@
             font-size: 14px;
             font-weight: 600;
         }
+        .form-group {
+            margin-bottom: 14px;
+        }
         input[type="text"],
         input[type="email"],
         input[type="password"],
         input[type="date"],
+        input[type="search"],
         textarea {
             width: 100%;
             max-width: 480px;
@@ -103,6 +108,34 @@
             border-radius: 6px;
             background: #ffffff;
             font-size: 14px;
+        }
+        #student-pagination {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        #student-pagination button {
+            padding: 6px 14px;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        #student-pagination button:hover:not(:disabled) {
+            background: #1d4ed8;
+        }
+        #student-pagination button:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+        #student-page {
+            font-size: 14px;
+            font-weight: 600;
+            color: #475569;
         }
         button[type="submit"] {
             padding: 8px 16px;

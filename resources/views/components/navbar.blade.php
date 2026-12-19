@@ -2,7 +2,7 @@
     <div class="nav-links">
         @auth
             <a href="{{ route('courses.index') }}">Courses</a>
-            <a href="{{ route('student.index') }}">Students</a>
+            <a href="{{ route('students.index') }}">Students</a>
             <a href="{{ route('contacts.index') }}">Contacts</a>
         @endauth
     </div>
