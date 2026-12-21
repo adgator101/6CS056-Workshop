@@ -3,89 +3,29 @@
 @section('title', 'Login')
 
 @section('content')
-    <style>
-        .auth-card {
-            max-width: 380px;
-            margin: 40px auto;
-            padding: 24px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: sans-serif;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-        }
-        .auth-card h1 {
-            margin: 0 0 16px;
-            font-size: 22px;
-        }
-        .auth-field {
-            margin-bottom: 14px;
-        }
-        .auth-field label {
-            display: block;
-            margin-bottom: 4px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        .auth-field input {
-            width: 100%;
-            padding: 8px 10px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        .auth-error {
-            color: #dc2626;
-            font-size: 13px;
-            margin: 4px 0 0;
-        }
-        .auth-actions {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 16px;
-        }
-        .auth-actions button {
-            padding: 8px 18px;
-            background: #2563eb;
-            color: #fff;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .auth-actions a {
-            font-size: 14px;
-            color: #2563eb;
-            text-decoration: none;
-        }
-    </style>
+    <div class="w-full max-w-md mx-auto my-4 sm:my-10">
+        <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-6 sm:p-8">
+            <h1 class="text-2xl font-bold text-gray-900 mb-2">Login</h1>
+            <p class="text-sm text-gray-600 mb-6">Sign in to your Institute Management account.</p>
 
-    <div class="auth-card">
-        <h1>Login</h1>
+            <form method="POST" action="{{ route('login') }}" class="space-y-5">
+                @csrf
 
-        <form method="POST" action="{{ route('login') }}">
-            @csrf
+                <x-form-input name="email" label="Email" type="email" required />
 
-            <div class="auth-field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" value="{{ old('email') }}" required>
-                @error('email')
-                    <p class="auth-error">{{ $message }}</p>
-                @enderror
-            </div>
+                <x-form-input name="password" label="Password" type="password" required />
 
-            <div class="auth-field">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-                @error('password')
-                    <p class="auth-error">{{ $message }}</p>
-                @enderror
-            </div>
-
-            <div class="auth-actions">
-                <button type="submit">Login</button>
-                <a href="{{ route('register') }}">Create an account</a>
-            </div>
-        </form>
+                <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                    <button type="submit"
+                        class="cursor-pointer inline-flex items-center justify-center rounded-md bg-blue-600 px-5 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 transition-colors">
+                        Login
+                    </button>
+                    <a href="{{ route('register') }}"
+                        class="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline text-center">
+                        Create an account
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
 @endsection
